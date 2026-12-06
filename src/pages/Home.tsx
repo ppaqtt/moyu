@@ -34,6 +34,7 @@ export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [search, setSearch] = useState('');
   const [scope, setScope] = useState<Scope>('all');
+  const [showAllCategories, setShowAllCategories] = useState(false);
   const [activeCollection, setActiveCollection] = useState<string | null>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
@@ -112,92 +113,63 @@ export default function Home() {
     <div className="min-h-screen flex flex-col items-center p-6 relative overflow-hidden">
       <ParticleBg />
 
-      <motion.div
-        className="absolute top-6 right-6 z-20 flex items-center gap-3"
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.3 }}
-      >
-        <motion.button
-          onClick={() => navigate('/leaderboard')}
-          className="px-5 py-2.5 rounded-xl font-medium flex items-center gap-2"
+      <header className="w-full max-w-7xl flex items-center justify-between gap-3 mt-1 mb-8 relative z-20">
+        <div className="flex items-center gap-3">
+          <div
+            className="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl"
+            style={{
+              background: 'linear-gradient(135deg, rgba(255,107,157,0.22), rgba(6,182,212,0.18))',
+              border: '1px solid rgba(255,255,255,0.12)',
+            }}
+          >
+            🎮
+          </div>
+          <div>
+            <div className="text-base font-black leading-tight">摸鱼小游戏</div>
+            <div className="text-[11px] leading-tight" style={{ color: 'rgba(255,255,255,0.4)' }}>
+              {GAMES_LIST.length} 款 · 随时开一局
+            </div>
+          </div>
+        </div>
+
+        <nav
+          className="flex items-center gap-1 rounded-2xl p-1.5"
           style={{
-            background: 'linear-gradient(135deg, rgba(234, 179, 8, 0.3), rgba(249, 115, 22, 0.3))',
-            color: 'rgba(255, 255, 255, 0.9)',
-            border: '1px solid rgba(234, 179, 8, 0.35)',
-            backdropFilter: 'blur(10px)'
+            background: 'rgba(255,255,255,0.04)',
+            border: '1px solid rgba(255,255,255,0.08)',
+            backdropFilter: 'blur(12px)',
           }}
-          whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(234, 179, 8, 0.4)' }}
-          whileTap={{ scale: 0.95 }}
         >
-          🏆 排行榜
-        </motion.button>
-        <motion.button
-          onClick={() => navigate('/multiplayer')}
-          className="px-5 py-2.5 rounded-xl font-medium flex items-center gap-2"
-          style={{
-            background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(6, 182, 212, 0.25))',
-            color: 'rgba(255, 255, 255, 0.9)',
-            border: '1px solid rgba(34, 197, 94, 0.35)',
-            backdropFilter: 'blur(10px)',
-          }}
-          whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(34, 197, 94, 0.4)' }}
-          whileTap={{ scale: 0.95 }}
-        >
-          🛰️ 联机对战
-        </motion.button>
-        <motion.button
-          onClick={() => navigate('/coop')}
-          className="px-5 py-2.5 rounded-xl font-medium flex items-center gap-2"
-          style={{
-            background: 'linear-gradient(135deg, rgba(236, 72, 153, 0.25), rgba(168, 85, 247, 0.25))',
-            color: 'rgba(255, 255, 255, 0.9)',
-            border: '1px solid rgba(236, 72, 153, 0.35)',
-            backdropFilter: 'blur(10px)',
-          }}
-          whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(236, 72, 153, 0.4)' }}
-          whileTap={{ scale: 0.95 }}
-        >
-          👥 合作区
-        </motion.button>
-        <motion.button
-          onClick={() => navigate('/settings')}
-          className="px-5 py-2.5 rounded-xl font-medium flex items-center gap-2"
-          style={{
-            background: 'linear-gradient(135deg, rgba(148, 163, 184, 0.25), rgba(100, 116, 139, 0.25))',
-            color: 'rgba(255, 255, 255, 0.9)',
-            border: '1px solid rgba(148, 163, 184, 0.35)',
-            backdropFilter: 'blur(10px)',
-          }}
-          whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(148, 163, 184, 0.4)' }}
-          whileTap={{ scale: 0.95 }}
-        >
-          ⚙️ 设置
-        </motion.button>
-        <motion.button
-          onClick={() => navigate('/updates')}
-          className="px-5 py-2.5 rounded-xl font-medium flex items-center gap-2"
-          style={{
-            background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(6, 182, 212, 0.3))',
-            color: 'rgba(255, 255, 255, 0.9)',
-            border: '1px solid rgba(168, 85, 247, 0.3)',
-            backdropFilter: 'blur(10px)',
-          }}
-          whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(168, 85, 247, 0.4)' }}
-          whileTap={{ scale: 0.95 }}
-        >
-          📝 更新日志
-        </motion.button>
-      </motion.div>
+          {[
+            { to: '/leaderboard', icon: '🏆', label: '排行榜' },
+            { to: '/multiplayer', icon: '🛰️', label: '联机' },
+            { to: '/coop', icon: '👥', label: '合作区' },
+            { to: '/updates', icon: '📝', label: '更新' },
+            { to: '/settings', icon: '⚙️', label: '设置' },
+          ].map(item => (
+            <button
+              key={item.to}
+              type="button"
+              onClick={() => navigate(item.to)}
+              title={item.label}
+              className="px-2.5 sm:px-3 py-2 rounded-xl text-sm font-medium transition-colors hover:bg-white/10"
+              style={{ color: 'rgba(255,255,255,0.72)' }}
+            >
+              <span>{item.icon}</span>
+              <span className="hidden sm:inline ml-1">{item.label}</span>
+            </button>
+          ))}
+        </nav>
+      </header>
 
       <motion.div
-        className="text-center mt-10 mb-8 relative z-10"
+        className="text-center mt-0 mb-6 relative z-10"
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
       >
         <motion.div
-          className="inline-flex items-center gap-3 px-6 py-2 rounded-full mb-4"
+          className="inline-flex items-center gap-3 px-5 py-1.5 rounded-full mb-4"
           style={{
             background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(6, 182, 212, 0.2))',
             border: '1px solid rgba(168, 85, 247, 0.3)',
@@ -206,21 +178,21 @@ export default function Home() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.2 }}
         >
-          <span className="text-2xl">🎮</span>
+          <span className="text-xl">🎮</span>
           <span className="text-sm font-medium" style={{ color: NEON_COLORS.neonCyan }}>
             {GAMES_LIST.length} 款精品游戏
           </span>
         </motion.div>
 
         <motion.h1
-          className="text-6xl md:text-8xl font-black mb-4 tracking-tight"
+          className="text-5xl md:text-7xl font-black mb-3 tracking-tight"
           style={{
             fontFamily: "'Noto Sans SC', sans-serif",
             fontWeight: 900,
             background: `linear-gradient(135deg, ${NEON_COLORS.neonPink}, ${NEON_COLORS.neonCyan}, ${NEON_COLORS.neonPurple})`,
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
-            filter: 'drop-shadow(0 0 40px rgba(255, 107, 157, 0.4))',
+            filter: 'drop-shadow(0 0 32px rgba(255, 107, 157, 0.35))',
           }}
           animate={{ backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}
           transition={{ duration: 5, repeat: Infinity }}
@@ -229,8 +201,8 @@ export default function Home() {
         </motion.h1>
 
         <motion.p
-          className="text-lg md:text-xl"
-          style={{ color: 'rgba(255, 255, 255, 0.7)', letterSpacing: '0.2em' }}
+          className="text-base md:text-lg"
+          style={{ color: 'rgba(255, 255, 255, 0.62)', letterSpacing: '0.18em' }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
@@ -239,89 +211,12 @@ export default function Home() {
         </motion.p>
       </motion.div>
 
-      {/* 随机摸鱼 + 每日一局 */}
-      <motion.div
-        className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-4 mb-8 relative z-10"
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.35 }}
-      >
-        <motion.button
-          onClick={playRandom}
-          className="text-left rounded-3xl p-6 relative overflow-hidden group"
-          style={{
-            background: 'linear-gradient(135deg, rgba(255, 107, 157, 0.18), rgba(168, 85, 247, 0.16))',
-            border: '1px solid rgba(255, 107, 157, 0.35)',
-            backdropFilter: 'blur(16px)',
-          }}
-          whileHover={{ scale: 1.015, boxShadow: '0 0 32px rgba(255, 107, 157, 0.25)' }}
-          whileTap={{ scale: 0.99 }}
-        >
-          <div className="flex items-center justify-between">
-            <div>
-              <div className="text-xs font-semibold tracking-widest mb-2" style={{ color: NEON_COLORS.neonPink }}>
-                RANDOM
-              </div>
-              <div className="text-2xl font-black mb-1">随机摸鱼</div>
-              <div className="text-sm" style={{ color: 'rgba(255, 255, 255, 0.55)' }}>
-                选择困难？从当前 {games.length} 款里随机开一局
-              </div>
-            </div>
-            <div className="text-5xl group-hover:rotate-12 transition-transform duration-300">🎲</div>
-          </div>
-        </motion.button>
-
-        <motion.button
-          onClick={() => navigate(`/game/${dailyGame.id}`)}
-          className="text-left rounded-3xl p-6 relative overflow-hidden group"
-          style={{
-            background: 'linear-gradient(135deg, rgba(6, 182, 212, 0.18), rgba(34, 197, 94, 0.14))',
-            border: '1px solid rgba(6, 182, 212, 0.35)',
-            backdropFilter: 'blur(16px)',
-          }}
-          whileHover={{ scale: 1.015, boxShadow: '0 0 32px rgba(6, 182, 212, 0.25)' }}
-          whileTap={{ scale: 0.99 }}
-        >
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <div className="text-xs font-semibold tracking-widest mb-2" style={{ color: NEON_COLORS.neonCyan }}>
-                DAILY · {new Date().toLocaleDateString('zh-CN')}
-              </div>
-              <div className="text-2xl font-black mb-1">每日一局</div>
-              <div className="text-sm flex items-center gap-2" style={{ color: 'rgba(255, 255, 255, 0.6)' }}>
-                <span className="text-xl">{dailyGame.icon}</span>
-                <span>{dailyGame.name}</span>
-                {daily ? (
-                  <span
-                    className="text-xs px-2 py-0.5 rounded-full"
-                    style={{ background: 'rgba(34, 197, 94, 0.18)', color: '#4ade80', border: '1px solid rgba(34,197,94,0.4)' }}
-                  >
-                    已打卡
-                  </span>
-                ) : (
-                  <span
-                    className="text-xs px-2 py-0.5 rounded-full"
-                    style={{ background: 'rgba(255, 255, 255, 0.08)', color: 'rgba(255,255,255,0.55)' }}
-                  >
-                    待挑战
-                  </span>
-                )}
-              </div>
-              <div className="text-xs mt-2" style={{ color: 'rgba(255, 255, 255, 0.4)' }}>
-                今日最高分 {dailyHighScore}
-              </div>
-            </div>
-            <div className="text-5xl group-hover:-translate-y-1 transition-transform duration-300">📅</div>
-          </div>
-        </motion.button>
-      </motion.div>
-
       {/* 搜索与快捷筛选 */}
       <motion.div
-        className="w-full max-w-6xl relative z-10 mb-6"
+        className="w-full max-w-4xl relative z-10 mb-5"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4 }}
+        transition={{ delay: 0.3 }}
       >
         <div className="flex flex-col lg:flex-row gap-3">
           <div className="relative flex-1">
@@ -384,9 +279,86 @@ export default function Home() {
         </div>
       </motion.div>
 
+      {/* 随机摸鱼 + 每日一局 */}
+      <motion.div
+        className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-3 mb-6 relative z-10"
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.35 }}
+      >
+        <motion.button
+          onClick={playRandom}
+          className="text-left rounded-3xl p-5 relative overflow-hidden group"
+          style={{
+            background: 'linear-gradient(135deg, rgba(255, 107, 157, 0.18), rgba(168, 85, 247, 0.16))',
+            border: '1px solid rgba(255, 107, 157, 0.35)',
+            backdropFilter: 'blur(16px)',
+          }}
+          whileHover={{ scale: 1.015, boxShadow: '0 0 32px rgba(255, 107, 157, 0.25)' }}
+          whileTap={{ scale: 0.99 }}
+        >
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="text-xs font-semibold tracking-widest mb-2" style={{ color: NEON_COLORS.neonPink }}>
+                RANDOM
+              </div>
+              <div className="text-2xl font-black mb-1">随机摸鱼</div>
+              <div className="text-sm" style={{ color: 'rgba(255, 255, 255, 0.55)' }}>
+                选择困难？从当前 {games.length} 款里随机开一局
+              </div>
+            </div>
+            <div className="text-5xl group-hover:rotate-12 transition-transform duration-300">🎲</div>
+          </div>
+        </motion.button>
+
+        <motion.button
+          onClick={() => navigate(`/game/${dailyGame.id}`)}
+          className="text-left rounded-3xl p-5 relative overflow-hidden group"
+          style={{
+            background: 'linear-gradient(135deg, rgba(6, 182, 212, 0.18), rgba(34, 197, 94, 0.14))',
+            border: '1px solid rgba(6, 182, 212, 0.35)',
+            backdropFilter: 'blur(16px)',
+          }}
+          whileHover={{ scale: 1.015, boxShadow: '0 0 32px rgba(6, 182, 212, 0.25)' }}
+          whileTap={{ scale: 0.99 }}
+        >
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <div className="text-xs font-semibold tracking-widest mb-2" style={{ color: NEON_COLORS.neonCyan }}>
+                DAILY · {new Date().toLocaleDateString('zh-CN')}
+              </div>
+              <div className="text-2xl font-black mb-1">每日一局</div>
+              <div className="text-sm flex items-center gap-2" style={{ color: 'rgba(255, 255, 255, 0.6)' }}>
+                <span className="text-xl">{dailyGame.icon}</span>
+                <span>{dailyGame.name}</span>
+                {daily ? (
+                  <span
+                    className="text-xs px-2 py-0.5 rounded-full"
+                    style={{ background: 'rgba(34, 197, 94, 0.18)', color: '#4ade80', border: '1px solid rgba(34,197,94,0.4)' }}
+                  >
+                    已打卡
+                  </span>
+                ) : (
+                  <span
+                    className="text-xs px-2 py-0.5 rounded-full"
+                    style={{ background: 'rgba(255, 255, 255, 0.08)', color: 'rgba(255,255,255,0.55)' }}
+                  >
+                    待挑战
+                  </span>
+                )}
+              </div>
+              <div className="text-xs mt-2" style={{ color: 'rgba(255, 255, 255, 0.4)' }}>
+                今日最高分 {dailyHighScore}
+              </div>
+            </div>
+            <div className="text-5xl group-hover:-translate-y-1 transition-transform duration-300">📅</div>
+          </div>
+        </motion.button>
+      </motion.div>
+
       {/* 人工策展合集 */}
       <motion.section
-        className="w-full max-w-6xl relative z-10 mb-8"
+        className="w-full max-w-6xl relative z-10 mb-6"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.45 }}
@@ -410,7 +382,7 @@ export default function Home() {
           )}
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 snap-x">
           {COLLECTIONS.map((collection, index) => {
             const isActive = collection.id === activeCollection;
             const count = getCollectionGames(collection).length;
@@ -419,7 +391,7 @@ export default function Home() {
                 key={collection.id}
                 type="button"
                 onClick={() => selectCollection(collection.id)}
-                className="text-left rounded-2xl p-4 relative overflow-hidden"
+                className="text-left rounded-2xl p-3.5 relative overflow-hidden w-[172px] shrink-0 snap-start"
                 style={{
                   background: isActive
                     ? `linear-gradient(135deg, ${collection.color}38, ${collection.color}14)`
@@ -449,12 +421,12 @@ export default function Home() {
 
       {/* 分类筛选 */}
       <motion.div
-        className="flex flex-wrap justify-center gap-2.5 mb-8 relative z-10 max-w-6xl"
+        className="flex flex-wrap justify-center gap-2.5 mb-4 relative z-10 max-w-6xl"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5 }}
       >
-        {categories.map((cat, index) => {
+        {(showAllCategories ? categories : categories.slice(0, 12)).map((cat, index) => {
           const isActive = !activeCollectionData && selectedCategory === cat.id;
           return (
             <motion.button
@@ -485,6 +457,20 @@ export default function Home() {
             </motion.button>
           );
         })}
+        {categories.length > 12 && (
+          <button
+            type="button"
+            onClick={() => setShowAllCategories(value => !value)}
+            className="px-4 py-2 rounded-2xl font-semibold text-xs"
+            style={{
+              background: 'rgba(255,255,255,0.06)',
+              border: '1px dashed rgba(255,255,255,0.22)',
+              color: 'rgba(255,255,255,0.6)',
+            }}
+          >
+            {showAllCategories ? '收起分类' : `+ 全部分类 (${categories.length})`}
+          </button>
+        )}
       </motion.div>
 
       {/* 结果区 */}

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import type { GameMeta } from '../utils/constants';
 import GameCard from './GameCard';
 
@@ -10,6 +11,8 @@ interface GameGridProps {
   emptyHint?: string;
 }
 
+const PAGE_SIZE = 36;
+
 export default function GameGrid({
   games,
   favorites,
@@ -18,6 +21,12 @@ export default function GameGrid({
   emptyTitle = '没有找到匹配的游戏',
   emptyHint = '换个关键词，或切换分类再试试',
 }: GameGridProps) {
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [games]);
+
   if (games.length === 0) {
     return (
       <div
@@ -31,18 +40,39 @@ export default function GameGrid({
     );
   }
 
+  const visibleGames = games.slice(0, visibleCount);
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 w-full">
-      {games.map((game, index) => (
-        <GameCard
-          key={game.id}
-          game={game}
-          index={index}
-          isFavorite={favorites.includes(game.id)}
-          onOpen={onOpen}
-          onToggleFavorite={onToggleFavorite}
-        />
-      ))}
+    <div className="w-full">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4 w-full">
+        {visibleGames.map((game, index) => (
+          <GameCard
+            key={game.id}
+            game={game}
+            index={index}
+            isFavorite={favorites.includes(game.id)}
+            onOpen={onOpen}
+            onToggleFavorite={onToggleFavorite}
+          />
+        ))}
+      </div>
+
+      {visibleCount < games.length && (
+        <div className="flex justify-center mt-6">
+          <button
+            type="button"
+            onClick={() => setVisibleCount(count => count + PAGE_SIZE)}
+            className="px-6 py-2.5 rounded-2xl text-sm font-semibold transition-colors"
+            style={{
+              background: 'rgba(255,255,255,0.06)',
+              border: '1px solid rgba(255,255,255,0.14)',
+              color: 'rgba(255,255,255,0.75)',
+            }}
+          >
+            加载更多（已显示 {visibleGames.length} / {games.length}）
+          </button>
+        </div>
+      )}
     </div>
   );
 }
