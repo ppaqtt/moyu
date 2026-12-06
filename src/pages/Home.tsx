@@ -147,6 +147,34 @@ export default function Home() {
           🛰️ 联机对战
         </motion.button>
         <motion.button
+          onClick={() => navigate('/coop')}
+          className="px-5 py-2.5 rounded-xl font-medium flex items-center gap-2"
+          style={{
+            background: 'linear-gradient(135deg, rgba(236, 72, 153, 0.25), rgba(168, 85, 247, 0.25))',
+            color: 'rgba(255, 255, 255, 0.9)',
+            border: '1px solid rgba(236, 72, 153, 0.35)',
+            backdropFilter: 'blur(10px)',
+          }}
+          whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(236, 72, 153, 0.4)' }}
+          whileTap={{ scale: 0.95 }}
+        >
+          👥 合作区
+        </motion.button>
+        <motion.button
+          onClick={() => navigate('/settings')}
+          className="px-5 py-2.5 rounded-xl font-medium flex items-center gap-2"
+          style={{
+            background: 'linear-gradient(135deg, rgba(148, 163, 184, 0.25), rgba(100, 116, 139, 0.25))',
+            color: 'rgba(255, 255, 255, 0.9)',
+            border: '1px solid rgba(148, 163, 184, 0.35)',
+            backdropFilter: 'blur(10px)',
+          }}
+          whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(148, 163, 184, 0.4)' }}
+          whileTap={{ scale: 0.95 }}
+        >
+          ⚙️ 设置
+        </motion.button>
+        <motion.button
           onClick={() => navigate('/updates')}
           className="px-5 py-2.5 rounded-xl font-medium flex items-center gap-2"
           style={{

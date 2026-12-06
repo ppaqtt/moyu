@@ -1558,6 +1558,21 @@ export const SPACE_SHOOTER_ENGINE_CONSTANTS_10 = SPACE_SHOOTER_CONSTANTS;
 export const TANK_BATTLE_ENGINE_CONSTANTS_10 = TANK_BATTLE_CONSTANTS;
 export const ZOMBIE_SHOOTER_ENGINE_CONSTANTS_10 = ZOMBIE_SHOOTER_CONSTANTS;
 
+export type PlayTime = 5 | 15 | 30;
+export type PlayerCount = 1 | 2 | 'multi';
+export type ControlType = 'keyboard' | 'mouse' | 'touch' | 'gamepad';
+
+export interface GameInfo {
+  id: string;
+  name: string;
+  category: string;
+  icon: string;
+  difficulty: 'easy' | 'medium' | 'hard';
+  playTime: PlayTime;
+  players: PlayerCount;
+  controls: ControlType[];
+}
+
 // GAMES_LIST
 export interface GameMeta {
   id: string;
@@ -2199,6 +2214,7 @@ export const GAMES_LIST: GameMeta[] = [
   { id: 'wordart', name: '文字艺术', category: 'creative', icon: '✍️', difficulty: 'easy' },
   // 运动竞技类扩展
   { id: 'golf', name: '高尔夫球', category: 'sports', icon: '⛳', difficulty: 'hard' },
+  { id: 'go', name: '围棋', category: 'board', icon: '⚪', difficulty: 'hard', description: '经典 19 路围棋，支持人机对弈与双人同屏，含让子与数目', tags: ['棋类', '回合制', 'AI'], duration: 30, players: 2, keyboard: false, silent: true },
   // 已有目录但此前未注册的游戏
   { id: 'beatmaster', name: '节拍大师', category: 'rhythm', icon: '🎵', difficulty: 'hard', description: '在节拍落到判定线时按下 1-6 键，连击越高分数越高', tags: ['键盘', '节奏', '连击'], duration: 4, players: 1, keyboard: true, silent: false },
   { id: 'beatmetronome', name: '节奏节拍器', category: 'music', icon: '🥁', difficulty: 'easy', description: '可调速度与拍号的节拍器，支持平稳、摇摆等节奏模式', tags: ['工具', '节奏', '音频'], duration: 5, players: 1, keyboard: false, silent: false },
