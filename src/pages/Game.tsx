@@ -562,6 +562,7 @@ const gameImports: Record<string, () => Promise<{ default?: GameComponentType }>
   'zooescape': () => import('../games/Zooescape/Zooescape'),
   'zootycoon': () => import('../games/Zootycoon/Zootycoon'),
   'zuma': () => import('../games/Zuma/Zuma'),
+  // 已有目录但此前未注册的游戏
   'beatmaster': () => import('../games/BeatMaster/BeatMaster'),
   'beatmetronome': () => import('../games/BeatMetronome/BeatMetronome'),
   'carrepair': () => import('../games/CarRepair/CarRepair'),
@@ -572,7 +573,7 @@ const gameImports: Record<string, () => Promise<{ default?: GameComponentType }>
   'guesssong': () => import('../games/GuessSong/GuessSong'),
   'housedesign': () => import('../games/HouseDesign/HouseDesign'),
   'idlespace': () => import('../games/IdleSpace/IdleSpace'),
-  'fourchess': () => import('../games/Intchess/Intchess'),
+  'intchessmini': () => import('../games/Intchess/Intchess'),
   'jigsawkids': () => import('../games/JigsawKids/JigsawKids'),
   'karaoke': () => import('../games/Karaoke/Karaoke'),
   'keyunlock': () => import('../games/KeyUnlock/KeyUnlock'),
@@ -582,7 +583,7 @@ const gameImports: Record<string, () => Promise<{ default?: GameComponentType }>
   'musicplayer': () => import('../games/MusicPlayer/MusicPlayer'),
   'patternslide': () => import('../games/PatternSlide/PatternSlide'),
   'petlink': () => import('../games/PetLink/PetLink'),
-  'pvzclassic': () => import('../games/Pvz/Pvz'),
+  'pvzbreakout': () => import('../games/Pvz/Pvz'),
   'roomescape': () => import('../games/RoomEscape/RoomEscape'),
   'sokobanplus': () => import('../games/SokobanPlus/SokobanPlus'),
   'starmatch': () => import('../games/StarMatch/StarMatch'),
@@ -590,6 +591,12 @@ const gameImports: Record<string, () => Promise<{ default?: GameComponentType }>
   'supermarket': () => import('../games/SuperMarket/SuperMarket'),
   'synthplay': () => import('../games/SynthPlay/SynthPlay'),
   'whitenoise': () => import('../games/WhiteNoise/WhiteNoise'),
+  // 新增单文件游戏
+  'typingspeed': () => import('../games/TypingSpeed/TypingSpeed'),
+  'reactiontest': () => import('../games/ReactionTest/ReactionTest'),
+  '2048merge': () => import('../games/Game2048Merge/Game2048Merge'),
+  'minesweeperpro': () => import('../games/MinesweeperPro/MinesweeperPro'),
+  'sudokupro': () => import('../games/SudokuPro/SudokuPro'),
 };
 
 function GamePage() {
