@@ -229,7 +229,6 @@ const gameImports: Record<string, () => Promise<{ default?: GameComponentType }>
   'goldminer': () => import('../games/GoldMiner/GoldMiner'),
   'golf': () => import('../games/Golf/Golf'),
   'go': () => import('../games/Go/Go'),
-  'go': () => import('../games/Go/Go'),
   'gomoku': () => import('../games/Gomoku/Gomoku'),
   'grammar': () => import('../games/Grammar/Grammar'),
   'guitarsim': () => import('../games/Guitarsim/Guitarsim'),
