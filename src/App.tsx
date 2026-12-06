@@ -3,6 +3,7 @@ import Home from "@/pages/Home";
 import Game from "@/pages/Game";
 import UpdateLogPage from "@/pages/UpdateLogPage";
 import LeaderboardPage from "@/pages/LeaderboardPage";
+import Multiplayer from "@/pages/Multiplayer";
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
         <Route path="/game/:id" element={<Game />} />
         <Route path="/updates" element={<UpdateLogPage />} />
         <Route path="/leaderboard" element={<LeaderboardPage />} />
+        <Route path="/multiplayer" element={<Multiplayer />} />
       </Routes>
     </BrowserRouter>
   );
