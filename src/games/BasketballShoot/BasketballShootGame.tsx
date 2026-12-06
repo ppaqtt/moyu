@@ -118,15 +118,15 @@ const BasketballShootGame: React.FC = () => {
 
     // Draw aim line when dragging
     if (isDragging && state.ball) {
+      const ballPos = state.ball.position;
+      const aimLength = 150;
+      const aimEndX = ballPos.x + Math.cos(state.aimAngle) * aimLength;
+      const aimEndY = ballPos.y + Math.sin(state.aimAngle) * aimLength;
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
       ctx.lineWidth = 2;
       ctx.setLineDash([5, 5]);
       ctx.beginPath();
-      const bx = state.ball.position.x;
-      const by = state.ball.position.y;
-      const aimEndX = bx + Math.cos(state.aimAngle) * (state.power * 2 + 50);
-      const aimEndY = by + Math.sin(state.aimAngle) * (state.power * 2 + 50);
-      ctx.moveTo(bx, by);
+      ctx.moveTo(ballPos.x, ballPos.y);
       ctx.lineTo(aimEndX, aimEndY);
       ctx.stroke();
       ctx.setLineDash([]);
@@ -161,7 +161,7 @@ const BasketballShootGame: React.FC = () => {
       ctx.fillStyle = '#333';
       ctx.fillRect(barX, barY, barWidth, barHeight);
 
-      const powerPercent = state.power / 100;
+      const powerPercent = state.power;
       const gradient = ctx.createLinearGradient(barX, 0, barX + barWidth, 0);
       gradient.addColorStop(0, '#00ff00');
       gradient.addColorStop(0.5, '#ffff00');
@@ -211,8 +211,9 @@ const BasketballShootGame: React.FC = () => {
     const y = e.clientY - rect.top;
 
     if (stateRef.current.ball) {
-      const dx = x - stateRef.current.ball.position.x;
-      const dy = y - stateRef.current.ball.position.y;
+      const ballPos = stateRef.current.ball.position;
+      const dx = x - ballPos.x;
+      const dy = y - ballPos.y;
       const distance = Math.sqrt(dx * dx + dy * dy);
 
       if (distance < stateRef.current.ball.radius * 2) {
@@ -232,7 +233,9 @@ const BasketballShootGame: React.FC = () => {
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    dispatch({ type: 'AIM', x, y });
+    const ballPos = stateRef.current.ball.position;
+    const angle = Math.atan2(y - ballPos.y, x - ballPos.x);
+    dispatch({ type: 'AIM', angle });
   };
 
   const handleMouseUp = () => {
