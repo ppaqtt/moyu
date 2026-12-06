@@ -1533,7 +1533,18 @@ export const TANK_BATTLE_ENGINE_CONSTANTS_10 = TANK_BATTLE_CONSTANTS;
 export const ZOMBIE_SHOOTER_ENGINE_CONSTANTS_10 = ZOMBIE_SHOOTER_CONSTANTS;
 
 // GAMES_LIST
-export const GAMES_LIST = [
+export type GameDifficulty = 'easy' | 'medium' | 'hard';
+
+export interface GameMeta {
+  id: string;
+  name: string;
+  category: string;
+  icon: string;
+  difficulty: GameDifficulty;
+  description?: string;
+}
+
+export const GAMES_LIST: GameMeta[] = [
   { id: '2048', name: '2048', category: 'puzzle', icon: '🔢', difficulty: 'medium' },
   { id: 'tetris', name: '俄罗斯方块', category: 'puzzle', icon: '🧱', difficulty: 'medium' },
   { id: 'snake', name: '贪吃蛇', category: 'puzzle', icon: '🐍', difficulty: 'easy' },
@@ -2157,6 +2168,35 @@ export const GAMES_LIST = [
   { id: 'wordart', name: '文字艺术', category: 'creative', icon: '✍️', difficulty: 'easy' },
   // 运动竞技类扩展
   { id: 'golf', name: '高尔夫球', category: 'sports', icon: '⛳', difficulty: 'hard' },
+  // 补齐目录中尚未注册的游戏
+  { id: 'beatmaster', name: '节拍大师', category: 'rhythm', icon: '🥁', difficulty: 'hard' },
+  { id: 'beatmetronome', name: '节拍器', category: 'music', icon: '⏱️', difficulty: 'easy' },
+  { id: 'carrepair', name: '汽车维修', category: 'career', icon: '🔧', difficulty: 'medium' },
+  { id: 'codebreak', name: '代码破译', category: 'coding', icon: '🔐', difficulty: 'medium' },
+  { id: 'composebasic', name: '基础作曲', category: 'music', icon: '🎼', difficulty: 'easy' },
+  { id: 'drumsimulator', name: '架子鼓模拟', category: 'music', icon: '🥁', difficulty: 'easy' },
+  { id: 'gamecenter', name: '游戏中心', category: 'social', icon: '🎰', difficulty: 'easy' },
+  { id: 'guesssong', name: '听歌猜曲', category: 'rhythm', icon: '🎧', difficulty: 'medium' },
+  { id: 'housedesign', name: '房屋设计', category: 'creative', icon: '🏠', difficulty: 'medium' },
+  { id: 'idlespace', name: '太空放置', category: 'idle', icon: '🪐', difficulty: 'easy' },
+  { id: 'intchess2', name: '国际象棋·经典', category: 'board', icon: '♞', difficulty: 'hard' },
+  { id: 'jigsawkids', name: '儿童拼图', category: 'puzzle', icon: '🧩', difficulty: 'easy' },
+  { id: 'karaoke', name: '卡拉OK', category: 'music', icon: '🎤', difficulty: 'easy' },
+  { id: 'keyunlock', name: '钥匙开锁', category: 'puzzle', icon: '🔑', difficulty: 'medium' },
+  { id: 'kidscoloring', name: '儿童填色', category: 'creative', icon: '🖍️', difficulty: 'easy' },
+  { id: 'mathkids', name: '儿童数学', category: 'math', icon: '🔢', difficulty: 'easy' },
+  { id: 'mixmaster', name: '混音大师', category: 'music', icon: '🎛️', difficulty: 'medium' },
+  { id: 'musicplayer', name: '音乐播放器', category: 'music', icon: '🎵', difficulty: 'easy' },
+  { id: 'patternslide', name: '图案滑块', category: 'puzzle', icon: '🔲', difficulty: 'medium' },
+  { id: 'petlink', name: '宠物连连看', category: 'match3', icon: '🐾', difficulty: 'easy' },
+  { id: 'pvz2', name: '植物大战僵尸·经典', category: 'arcade', icon: '🧟', difficulty: 'hard' },
+  { id: 'roomescape', name: '密室逃脱', category: 'escape', icon: '🚪', difficulty: 'medium' },
+  { id: 'sokobanplus', name: '推箱子Plus', category: 'puzzle', icon: '📦', difficulty: 'hard' },
+  { id: 'starmatch', name: '星星消除', category: 'match3', icon: '⭐', difficulty: 'easy' },
+  { id: 'subwaysurfers', name: '地铁跑酷·冲浪', category: 'arcade', icon: '🛹', difficulty: 'easy' },
+  { id: 'supermarket', name: '超市经营', category: 'simulation', icon: '🛒', difficulty: 'medium' },
+  { id: 'synthplay', name: '合成器演奏', category: 'music', icon: '🎹', difficulty: 'easy' },
+  { id: 'whitenoise', name: '白噪音', category: 'life', icon: '🌊', difficulty: 'easy' },
 ];
 
 export const WW2FIGHTER_CONSTANTS = { CANVAS_WIDTH: 600, CANVAS_HEIGHT: 800, PLAYER_WIDTH: 50, PLAYER_HEIGHT: 60, ENEMY_SIZE: 40, BULLET_WIDTH: 6, BULLET_HEIGHT: 15, ENEMY_BULLET_WIDTH: 8, ENEMY_BULLET_HEIGHT: 12 };

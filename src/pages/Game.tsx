@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ParticleBg from '../components/ParticleBg';
 import { GAMES_LIST, NEON_COLORS } from '../utils/constants';
+import { recordGameVisit, recordHighScore } from '../utils/userData';
+import { useGamepad } from '../hooks/useGamepad';
 
 const gameImports: Record<string, () => Promise<any>> = {
 '2048': () => import('../games/Game2048/Game2048'),
@@ -546,6 +548,34 @@ const gameImports: Record<string, () => Promise<any>> = {
   'zooescape': () => import('../games/Zooescape/Zooescape'),
   'zootycoon': () => import('../games/Zootycoon/Zootycoon'),
   'zuma': () => import('../games/Zuma/Zuma'),
+  'beatmaster': () => import('../games/BeatMaster/BeatMaster'),
+  'beatmetronome': () => import('../games/BeatMetronome/BeatMetronome'),
+  'carrepair': () => import('../games/CarRepair/CarRepair'),
+  'codebreak': () => import('../games/CodeBreak/CodeBreak'),
+  'composebasic': () => import('../games/ComposeBasic/ComposeBasic'),
+  'drumsimulator': () => import('../games/DrumSimulator/DrumSimulator'),
+  'gamecenter': () => import('../games/GameCenter/GameCenter'),
+  'guesssong': () => import('../games/GuessSong/GuessSong'),
+  'housedesign': () => import('../games/HouseDesign/HouseDesign'),
+  'idlespace': () => import('../games/IdleSpace/IdleSpace'),
+  'intchess2': () => import('../games/Intchess/Intchess'),
+  'jigsawkids': () => import('../games/JigsawKids/JigsawKids'),
+  'karaoke': () => import('../games/Karaoke/Karaoke'),
+  'keyunlock': () => import('../games/KeyUnlock/KeyUnlock'),
+  'kidscoloring': () => import('../games/KidsColoring/KidsColoring'),
+  'mathkids': () => import('../games/MathKids/MathKids'),
+  'mixmaster': () => import('../games/MixMaster/MixMaster'),
+  'musicplayer': () => import('../games/MusicPlayer/MusicPlayer'),
+  'patternslide': () => import('../games/PatternSlide/PatternSlide'),
+  'petlink': () => import('../games/PetLink/PetLink'),
+  'pvz2': () => import('../games/Pvz/Pvz'),
+  'roomescape': () => import('../games/RoomEscape/RoomEscape'),
+  'sokobanplus': () => import('../games/SokobanPlus/SokobanPlus'),
+  'starmatch': () => import('../games/StarMatch/StarMatch'),
+  'subwaysurfers': () => import('../games/SubwaySurfers/SubwaySurfers'),
+  'supermarket': () => import('../games/SuperMarket/SuperMarket'),
+  'synthplay': () => import('../games/SynthPlay/SynthPlay'),
+  'whitenoise': () => import('../games/WhiteNoise/WhiteNoise'),
 };
 
 function GamePage() {
@@ -553,12 +583,38 @@ function GamePage() {
   const { id } = useParams<{ id: string }>();
   const [loading, setLoading] = useState(true);
   const [GameComponent, setGameComponent] = useState<React.ComponentType<any> | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
   
   const game = GAMES_LIST.find(g => g.id === id);
-  
+
+  useGamepad(!!game);
+
   const handleExit = () => {
     navigate('/');
   };
+
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else if (containerRef.current?.requestFullscreen) {
+        await containerRef.current.requestFullscreen();
+      }
+    } catch (error) {
+      console.warn('Fullscreen is not available:', error);
+    }
+  };
+
+  useEffect(() => {
+    const handleFullscreenChange = () => setIsFullscreen(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+  }, []);
+
+  useEffect(() => {
+    if (game) recordGameVisit(game.id, game.category);
+  }, [game]);
 
   useEffect(() => {
     if (!id) {
@@ -664,7 +720,7 @@ function GamePage() {
   const ComponentToRender = GameComponent;
 
   return (
-    <div className="min-h-screen relative overflow-hidden">
+    <div ref={containerRef} className="min-h-screen relative overflow-hidden">
       <ParticleBg />
       <div className="relative z-10">
         <ComponentToRender
@@ -679,14 +735,27 @@ function GamePage() {
           }}
           onGameOver={(finalScore: number) => {
             if (id) {
-              const currentHighScore = parseInt(localStorage.getItem(`game_highscore_${id}`) || '0');
-              if (finalScore > currentHighScore) {
-                localStorage.setItem(`game_highscore_${id}`, finalScore.toString());
-              }
+              recordHighScore(id, finalScore);
             }
           }}
         />
       </div>
+      {document.fullscreenEnabled && (
+        <button
+          onClick={toggleFullscreen}
+          className="fixed top-4 left-4 z-50 w-10 h-10 rounded-xl flex items-center justify-center text-lg"
+          style={{
+            background: 'rgba(15, 15, 26, 0.75)',
+            color: 'rgba(255, 255, 255, 0.85)',
+            border: '1px solid rgba(255, 255, 255, 0.18)',
+            backdropFilter: 'blur(8px)'
+          }}
+          title={isFullscreen ? '退出全屏' : '全屏'}
+          aria-label={isFullscreen ? '退出全屏' : '全屏'}
+        >
+          {isFullscreen ? '✕' : '⛶'}
+        </button>
+      )}
     </div>
   );
 }
